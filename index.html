@@ -616,7 +616,86 @@
   </header>
 
   <main class="container">
+<!-- إضافة سطر مختصر داخل بطاقة المزايا البارزة (.highlight-card) إن رغبت -->
+<p>
+  معالجة الإشعارات المالية الجديدة تتم محلياً على جهازك فقط بعد موافقتك الصريحة،
+  دون طلب صلاحية قراءة الرسائل (READ_SMS) ودون إرسال أي بيانات إلى خوادم خارجية.
+</p>
 
+<!-- القسم 3: البيانات التي تتم معالجتها (أضف البند التالي ضمن قائمة البيانات) -->
+<li>
+  <strong>بيانات الإشعارات المالية الجديدة (اختياري):</strong>
+  عند تفعيلك لميزة «الوصول إلى الإشعارات» وموافقتك الصريحة داخل التطبيق،
+  يستقبل التطبيق الإشعارات الجديدة الواردة أثناء تفعيل الخدمة لتصفية إشعارات
+  العمليات المصرفية والمالية (من تطبيقات البنوك والمحافظ وتطبيق الرسائل)
+  محلياً على جهازك. تُستخرج فقط تفاصيل العملية المالية (مثل: المبلغ، العملة،
+  التاريخ والوقت، اسم التاجر أو الطرف الآخر، نوع العملية، وآخر أرقام الحساب أو البطاقة
+  إن وجدت) لحفظها في قاعدة البيانات المحلية داخل جهازك.
+  وقد يُحتفظ بملخص/نص التنبيه المالي أو بصمته الرقمية محلياً فقط لمنع تكرار العمليات
+  ومراجعتها داخل التطبيق، بينما تُتجاهَل الإشعارات غير المالية ورموز التحقق (OTP)
+  مباشرةً في الذاكرة دون حفظها.
+</li>
+
+<!-- القسم 5: الصلاحيات (حدّث القسم بالكامل ليعكس NotificationListenerService فقط) -->
+<ul>
+  <li>
+    <strong>الوصول إلى الإشعارات (Notification Access — BIND_NOTIFICATION_LISTENER_SERVICE):</strong>
+    صلاحية اختيارية تماماً لا تُفعَّل إلا بعد عرض إفصاح بارز داخل التطبيق وموافقتك الصريحة
+    ثم تفعيلها يدوياً من إعدادات نظام أندرويد. تُستخدم هذه الصلاحية فقط لرصد الإشعارات
+    <strong>الجديدة</strong> الصادرة عن العمليات المالية والمصرفية وتحويلها تلقائياً إلى قيود
+    مصروفات أو إيداعات محلياً على جهازك. لا يصل التطبيق إلى الإشعارات أو الرسائل القديمة
+    السابقة لتفعيل الخدمة، ولا يطلب صلاحيات غير مرتبطة بوظيفة التسجيل المالي.
+  </li>
+  <li>
+    <strong>عدم استخدام صلاحيات الرسائل القصيرة (SMS):</strong>
+    لا يطلب تطبيق مَدار ولا يستخدم صلاحيات <code>READ_SMS</code> أو <code>RECEIVE_SMS</code>،
+    ولا يقرأ صندوق الرسائل النصية أو سجل المكالمات أو جهات الاتصال.
+  </li>
+  <li>
+    <strong>بدائل العمل دون صلاحية الإشعارات:</strong>
+    يمكنك استخدام تطبيق مَدار بالكامل دون تفعيل الوصول إلى الإشعارات، عبر الإدخال اليدوي،
+    أو لصق النصوص من الحافظة، أو مشاركة نص العملية إلى التطبيق، أو استيراد كشوف الحساب
+    بصيغة <code>CSV</code> / <code>XLSX</code>.
+  </li>
+</ul>
+<p>
+  يمكنك تعطيل صلاحية الوصول إلى الإشعارات في أي وقت من خلال إعدادات التطبيق أو إعدادات
+  النظام في أندرويد:
+  <em>الإعدادات &gt; التطبيقات &gt; وصول خاص للتطبيقات &gt; الوصول إلى الإشعارات &gt; مَدار</em>
+  (قد تختلف مسميات المسار قليلاً حسب نسخة أندرويد ونوع الجهاز).
+</p>
+
+<!-- القسم 6: كيفية استخدام البيانات (أضف البند التالي) -->
+<li>
+  تُستخدم بيانات الإشعارات المالية الواردة حصراً لأتمتة تسجيل عملياتك المالية داخل جهازك،
+  وتصنيفها، ومنع تسجيل العملية الواحدة أكثر من مرة، وعرض تقاريرك وميزانياتك الشخصية،
+  ولا تُستخدم لأغراض إعلانية أو لبناء ملفات تعريف تسويقية أو لتدريب أي نماذج خارجية.
+</li>
+
+<!-- القسم 7: مشاركة البيانات (أضف/حدّث الفقرة التالية) -->
+<p>
+  تتم قراءة وتصفية وتحليل الإشعارات المالية محلياً بالكامل على جهازك.
+  <strong>لا يرسل تطبيق مَدار محتوى الإشعارات أو تفاصيل عملياتك المالية أو نصوصها إلى
+  المطور أو إلى أي خوادم خارجية أو شركات تحليلات أو أطراف ثالثة.</strong>
+  ولا يرتبط التطبيق بشبكة الإنترنت لهذا الغرض (تقتصر أي اتصالات متعلقة بالشراء على
+  متجر Google Play لمعالجة عملية الشراء داخل التطبيق كما هو موضح في القسم 4).
+</p>
+
+<!-- القسم 8: الاحتفاظ بالبيانات وحذفها (أضف الفقرة التالية) -->
+<p>
+  عند إيقاف صلاحية الوصول إلى الإشعارات، يتوقف التطبيق فوراً عن استقبال وتحليل أي إشعارات جديدة،
+  مع بقاء السجلات المالية التي تم حفظها مسبقاً داخل جهازك إلى أن تقرر حذفها بنفسك.
+  لا تُحفظ الإشعارات غير المالية أو رموز التحقق على الجهاز. ويمكنك حذف أي عملية مسجلة يدوياً
+  من داخل التطبيق، أو مسح كامل البيانات المحلية عبر خيارات التطبيق أو عبر «مسح البيانات»
+  من إعدادات أندرويد أو بإلغاء تثبيت التطبيق.
+</p>
+
+<!-- القسم 9: الأمان (أضف الفقرة التالية) -->
+<p>
+  للحد من مخاطر الوصول غير المصرح به، تُعالج الإشعارات المالية محلياً على الجهاز دون نقلها
+  عبر الشبكة، وتُخزَّن السجلات الناتجة فقط ضمن مساحة التخزين المحلية الخاصة بالتطبيق في
+  نظام أندرويد، ولا يتضمن التطبيق أي آلية لرفع نصوص الإشعارات إلى التخزين السحابي.
+</p>
     <!-- ==================== ARABIC POLICY ==================== -->
     <article id="policy-ar" lang="ar" dir="rtl">
       <section class="hero">
@@ -795,7 +874,90 @@
         </div>
       </div>
     </article>
+<!-- Optional line inside .highlight-card -->
+<p>
+  Incoming financial notifications are filtered and processed strictly on your device
+  only after your explicit consent, without requesting READ_SMS or transmitting data to
+  any external server.
+</p>
 
+<!-- Section 3: Data Processed (add item to the list) -->
+<li>
+  <strong>New Financial Notification Data (Optional):</strong>
+  If you enable Notification Access after reviewing and accepting the in-app Prominent
+  Disclosure, the app processes newly posted notifications solely while the feature is
+  enabled to identify financial transaction alerts (from banking/wallet apps and the
+  messaging app). Processing occurs locally on your device to extract transaction details
+  (such as amount, currency, date/time, merchant or counterparty, transaction type, and
+  masked account/card reference when available) for storage in your local database.
+  A copy or fingerprint of the financial alert text may be retained locally only to
+  prevent duplicate entries and allow in-app review. Non-financial notifications and
+  one-time passwords (OTPs) are ignored in memory and are not saved.
+</li>
+
+<!-- Section 5: Permissions (replace/update full section) -->
+<ul>
+  <li>
+    <strong>Notification Access (BIND_NOTIFICATION_LISTENER_SERVICE):</strong>
+    An entirely optional permission that is never activated automatically. It is requested
+    only after presenting a Prominent Disclosure screen inside the app, obtaining your
+    affirmative consent, and having you manually toggle the switch in Android system
+    settings. The app uses this access solely to detect <strong>new</strong> financial and
+    banking transaction notifications and log them locally as income or expense entries.
+    It does not access past notifications or historical messages received before activation,
+    nor does it request unrelated device permissions.
+  </li>
+  <li>
+    <strong>No SMS Permissions Used:</strong>
+    MADAR does not request or use <code>READ_SMS</code> or <code>RECEIVE_SMS</code>, and
+    does not access your SMS inbox, call logs, or contacts.
+  </li>
+  <li>
+    <strong>Full Functionality Without Notification Access:</strong>
+    You can use MADAR without enabling Notification Access via manual entry, pasting text
+    from the clipboard, sharing transaction text into the app, or importing
+    <code>CSV</code> / <code>XLSX</code> bank statements.
+  </li>
+</ul>
+<p>
+  You can revoke Notification Access at any time from the app's settings or through
+  Android system settings:
+  <em>Settings &gt; Apps &gt; Special app access &gt; Notification access &gt; MADAR</em>
+  (menu names may vary slightly by Android version and device manufacturer).
+</p>
+
+<!-- Section 6: How Data Is Used (add item) -->
+<li>
+  Financial notification data is used solely to automate transaction logging on your device,
+  categorize entries, prevent duplicate records, and generate your personal budgets and
+  reports. It is not used for advertising, marketing profiles, or training external models.
+</li>
+
+<!-- Section 7: Data Sharing (add/update paragraph) -->
+<p>
+  All notification filtering, parsing, and analysis happen locally on your device.
+  <strong>MADAR does not transmit notification content, financial alert text, or extracted
+  transaction details to the developer, external servers, analytics services, or any third
+  parties.</strong> No internet connection is used for notification processing (payment
+  processing is handled solely by Google Play as described in Section 4).
+</p>
+
+<!-- Section 8: Data Retention and Deletion (add paragraph) -->
+<p>
+  Disabling Notification Access immediately stops the app from receiving and processing
+  new notifications. Previously logged financial entries remain stored locally on your
+  device until you choose to delete them. Non-financial notifications and OTPs are not
+  retained. You can delete individual transactions inside the app, clear all local data
+  via app options or Android's "Clear storage / Clear data" control, or remove all stored
+  data by uninstalling the app.
+</p>
+
+<!-- Section 9: Security (add paragraph) -->
+<p>
+  To minimize exposure, financial notifications are processed on-device without network
+  transmission, and resulting records are saved only within Android's private app storage.
+  The app does not upload notification text or financial entries to any cloud storage.
+</p>
     <!-- ==================== ENGLISH POLICY ==================== -->
     <article id="policy-en" lang="en" dir="ltr">
       <section class="hero">
